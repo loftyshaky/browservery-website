@@ -6,15 +6,11 @@ const en = {
   edge_store: "Edge Add-ons",
   firefox_store: "Add-ons for Firefox",
   keymeleon_name: "Keymeleon",
-  keymeleon_description:
-    "Our organization is committed to leveraging innovative technologies to streamline operational workflows. By prioritizing scalability and user experience, we ensure that our clients achieve maximum ROI.",
-  keymeleon_short_description:
-    "The old lighthouse stood as a silent sentinel against the crashing waves of the Atlantic.",
+  keymeleon_description: "",
+  keymeleon_short_description: "",
   clear_new_tab_name: "Clear New Tab",
-  clear_new_tab_description:
-    "Time is not a linear progression but a complex tapestry of moments woven together by memory and perception. We navigate its currents blindly, seeking meaning in the fleeting shadows of existence.",
-  clear_new_tab_short_description:
-    "Every night, its rhythmic beam cut through the thick fog, guiding weary sailors toward the safety of the shore.",
+  clear_new_tab_description: "",
+  clear_new_tab_short_description: "",
   empty_new_tab_page_name: "Empty New Tab Page",
   empty_new_tab_page_description: "",
   empty_new_tab_page_short_description: "",
