@@ -1,11 +1,31 @@
 @import "../vars.css";
 
-.link {
-  text-decoration: none;
+.header {
+  font-size: 44px;
+  margin-top: 0;
+  margin-bottom: var(--gap_big);
 }
 
-.link:not(:last-child) {
-  margin-right: var(--gap);
+.app_list {
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: var(--hfb);
+  width: 467px;
+  padding: var(--gap_big);
+  height: 100%;
+}
+
+.app_list .app {
+  cursor: pointer;
+}
+
+.app_list .app:not(:last-child) {
+  margin-bottom: var(--gap);
+}
+
+.app_list .app .name {
+  font-size: var(--font_big);
 }
 
 .app_list .app .description {
@@ -14,4 +34,6 @@
 
 .app_list .app .description.short_descrition_is_visible {
   display: block;
+  font-size: var(--font_main);
+  margin-top: var(--gap_small);
 }

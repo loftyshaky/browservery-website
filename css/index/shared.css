@@ -1,0 +1,19 @@
+@import "../vars.css";
+
+.link,
+.app_list .app .name {
+  color: var(--ycp);
+}
+
+.link:visited {
+  color: var(--ptn);
+}
+
+.link:hover,
+.app_list .app .name:hover {
+  color: var(--cop);
+}
+
+.link:active {
+  color: var(--uzf);
+}

@@ -1,3 +1,19 @@
 :root {
+  --font_main: 17px;
+  --font_big: 24px;
+  --font_small: 13px;
   --gap: 10px;
+  --gap_big: 26px;
+  --gap_small: 4px;
+  --margin_small: 12px;
+  --main_margin: 16px;
+  --lpe: #ffffff;
+  --hfb: #101017;
+  --tbn: #15151e;
+  --bys: #1c1c33;
+  --zsl: #e5be00;
+  --ycp: #308af9;
+  --ptn: #b938c7;
+  --cop: #09a700;
+  --uzf: #ce7209;
 }
