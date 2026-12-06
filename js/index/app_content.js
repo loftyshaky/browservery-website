@@ -7,16 +7,20 @@ const app_content_el = document.querySelector(".app_content");
 
 Object.entries(apps).forEach(([app_name, app]) => {
   const create_link = ({ link_name }) => {
-    const link_el = document.createElement("a");
-    link_el.className = `link`;
-    link_el.textContent =
-      link_name === "latest_release"
-        ? current_locale[app.latest_release_text_type]
-        : current_locale[link_name];
-    link_el.href = app[link_name];
-    link_el.target = "_blank";
 
-    links_el.appendChild(link_el);
+    if (app[link_name] || (link_name === "latest_release" && app.github)) {
+      const link_el = document.createElement("a");
+      link_el.className = `link ${link_name}`;
+      link_el.textContent =
+        link_name === "latest_release"
+          ? current_locale[app.latest_release_text_type]
+          : current_locale[link_name];
+      link_el.href =
+        link_name === "latest_release" ? `${app.github}/releases/latest` : app[link_name];
+      link_el.target = "_blank";
+
+      links_el.appendChild(link_el);
+    }
   };
 
   const app_el = document.createElement("div");
