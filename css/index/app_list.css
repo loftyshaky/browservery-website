@@ -1,0 +1,17 @@
+@import "../vars.css";
+
+.link {
+  text-decoration: none;
+}
+
+.link:not(:last-child) {
+  margin-right: var(--gap);
+}
+
+.app_list .app .description {
+  display: none;
+}
+
+.app_list .app .description.short_descrition_is_visible {
+  display: block;
+}

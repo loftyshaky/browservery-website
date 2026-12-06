@@ -1,0 +1,13 @@
+.app_content .app.color_fade_out {
+  animation: color_fade_out 1s forwards;
+}
+
+@keyframes color_fade_out {
+  from {
+    background-color: rgba(255, 255, 0, 1);
+  }
+
+  to {
+    background-color: rgba(0, 0, 0, 0);
+  }
+}

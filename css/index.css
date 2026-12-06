@@ -1,20 +1,10 @@
+@import "index/app_list.css";
+@import "index/app_content.css";
+
 * {
   font-family: Arial, Helvetica, sans-serif;
 }
 
 body {
   margin: 26px;
-}
-
-a {
-display: block;
-  text-decoration: none;
-}
-
-.link .stores {
-  margin-bottom: 10px;
-}
-
-.link .stores a:not(:last-child) {
-  margin-bottom: 4px;
 }
