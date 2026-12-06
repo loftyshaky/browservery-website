@@ -7,7 +7,6 @@ const app_content_el = document.querySelector(".app_content");
 
 Object.entries(apps).forEach(([app_name, app]) => {
   const create_link = ({ link_name }) => {
-
     if (app[link_name] || (link_name === "latest_release" && app.github)) {
       const link_el = document.createElement("a");
       link_el.className = `link ${link_name}`;
