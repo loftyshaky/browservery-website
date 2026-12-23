@@ -5,11 +5,22 @@ const current_locale = locale["en"];
 
 const app_list_el = document.querySelector(".app_list");
 
+const apps_el = document.createElement("div");
+apps_el.className = "apps";
+
+const app_info_el = document.createElement("div");
+app_info_el.className = "app_info";
+
+app_list_el.appendChild(apps_el);
+app_list_el.appendChild(app_info_el);
+
 const expand_short_description = (e) => {
-  const cls_name = "short_descrition_is_visible";
+  const cls_name = "app_info_item_is_visible";
 
   document.querySelector(`.${cls_name}`).classList.remove(cls_name);
-  e.currentTarget.nextElementSibling.classList.add(cls_name);
+  document
+    .querySelector(`.app_info_item[data-app=${e.currentTarget.dataset.app}]`)
+    .classList.add(cls_name);
 };
 
 const scroll_to_app = (e) => {
@@ -39,14 +50,24 @@ Object.keys(apps).forEach((app_name, i) => {
   app_name_el.className = "name";
   app_name_el.textContent = current_locale[`${app_name}_name`];
 
+  const app_info_item_el = document.createElement("div");
+  app_info_item_el.className = `app_info_item${i === 0 ? " app_info_item_is_visible" : ""}`;
+  app_info_item_el.dataset.app = app_name;
+
+  const app_name_short_description_el = document.createElement("div");
+  app_name_short_description_el.className = "name_short_description";
+  app_name_short_description_el.textContent = current_locale[`${app_name}_name`];
+
   const app_description_el = document.createElement("div");
-  app_description_el.className = `description${i === 0 ? " short_descrition_is_visible" : ""}`;
-  app_description_el.textContent = current_locale[`${app_name}_short_description`];
+  app_description_el.className = "short_description";
+  app_description_el.innerHTML = current_locale[`${app_name}_short_description`];
 
   app_el.addEventListener("click", scroll_to_app);
-  app_name_el.addEventListener("mouseenter", expand_short_description);
+  app_el.addEventListener("mouseenter", expand_short_description);
 
-  app_list_el.appendChild(app_el);
+  apps_el.appendChild(app_el);
   app_el.appendChild(app_name_el);
-  app_el.appendChild(app_description_el);
+  app_info_el.appendChild(app_info_item_el);
+  app_info_item_el.appendChild(app_name_short_description_el);
+  app_info_item_el.appendChild(app_description_el);
 });

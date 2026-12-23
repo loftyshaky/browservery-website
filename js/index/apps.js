@@ -46,6 +46,9 @@ const apps = {
   pronunciation_audio_url_copier_for_anki: {
     chrome_store: "https://chromewebstore.google.com/detail/hljahmgmleahkgmmomjpllhgeangacld",
   },
+  chrome_themes: {
+    chrome_store: "https://chromewebstore.google.com/search/browservery?itemTypes=THEME",
+  },
 };
 
 export { apps };

@@ -13,9 +13,10 @@
   background: linear-gradient(127deg, rgb(12 12 12) 0%, #1c1c33 50%, #194536 100%);
   max-width: 700px;
   padding: var(--main_margin);
-  border-radius: 6px;
+  border-radius: var(--border_radius_1);
   box-shadow: 0 0 8px hsl(0 0% 4% / 1);
   border: 1px solid #000000;
+  scroll-margin-top: var(--gap_big);
 }
 
 .app_content .app:not(:last-child) {
@@ -30,9 +31,26 @@
   margin-bottom: var(--main_margin);
 }
 
+.app_content .app .links_el {
+  margin-bottom: var(--gap_big);
+}
+
+.app_content .app .short_description,
 .app_content .app .description {
   position: relative;
   margin-bottom: var(--gap);
+}
+
+.app_content .app .description {
+  margin-top: var(--gap_huge);
+}
+
+.app_content .app .description:empty {
+  display: none;
+}
+
+.app_content .app .description .link {
+  margin-bottom: 0;
 }
 
 .link {
@@ -56,6 +74,7 @@
   height: 100%;
   top: 0;
   left: 0;
+  border-radius: var(--border_radius_1);
   background-color: var(--zsl);
   animation: color_fade_out 1s forwards;
 }

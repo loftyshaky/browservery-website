@@ -8,32 +8,46 @@
 
 .app_list {
   position: fixed;
+  display: flex;
+  flex-direction: column;
   top: 0;
   left: 0;
   background-color: var(--hfb);
   width: 467px;
   padding: var(--gap_big);
   height: 100%;
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+.app_list .apps {
+  margin-bottom: var(--gap_huge);
 }
 
 .app_list .app {
   cursor: pointer;
 }
 
-.app_list .app:not(:last-child) {
+.app_list .app:not(:last-child),
+.app_list .app_info .app_info_item .name_short_description {
   margin-bottom: var(--gap);
 }
 
-.app_list .app .name {
+.app_list .app .name,
+.app_list .app_info .app_info_item .name_short_description {
   font-size: var(--font_big);
 }
 
-.app_list .app .description {
+.app_list .app_info {
+  order: 1;
+  margin-top: auto;
+}
+
+.app_list .app_info .app_info_item {
   display: none;
 }
 
-.app_list .app .description.short_descrition_is_visible {
+.app_list .app_info .app_info_item_is_visible {
   display: block;
   font-size: var(--font_main);
-  margin-top: var(--gap_small);
 }

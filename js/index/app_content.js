@@ -30,9 +30,13 @@ Object.entries(apps).forEach(([app_name, app]) => {
   app_name_el.className = "name";
   app_name_el.textContent = current_locale[`${app_name}_name`];
 
+  const app_short_description_el = document.createElement("div");
+  app_short_description_el.className = `short_description`;
+  app_short_description_el.innerHTML = current_locale[`${app_name}_short_description`];
+
   const app_description_el = document.createElement("div");
   app_description_el.className = `description`;
-  app_description_el.textContent = current_locale[`${app_name}_description`];
+  app_description_el.innerHTML = current_locale[`${app_name}_description`];
 
   const links_el = document.createElement("div");
   links_el.className = `links_el`;
@@ -45,6 +49,7 @@ Object.entries(apps).forEach(([app_name, app]) => {
 
   app_content_el.appendChild(app_el);
   app_el.appendChild(app_name_el);
-  app_el.appendChild(app_description_el);
   app_el.appendChild(links_el);
+  app_el.appendChild(app_short_description_el);
+  app_el.appendChild(app_description_el);
 });
