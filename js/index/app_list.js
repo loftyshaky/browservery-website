@@ -1,7 +1,8 @@
-import { locale } from "../locales/locale.js";
+import { locale, get_hl_param } from "../locales/locale.js";
 import { apps } from "./apps.js";
 
-const current_locale = locale["en"];
+const locale_hl = get_hl_param();
+const current_locale = locale[locale_hl];
 
 const app_list_el = document.querySelector(".app_list");
 

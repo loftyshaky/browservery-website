@@ -1,13 +1,14 @@
-import { locale } from "../locales/locale.js";
+import { locale, get_hl_param } from "../locales/locale.js";
 import { apps } from "./apps.js";
 
-const current_locale = locale["en"];
+const locale_hl = get_hl_param();
+const current_locale = locale[locale_hl];
 
 const app_content_el = document.querySelector(".app_content");
 const screenshot_viewer = document.querySelector(".screenshot_viewer");
 
 const generate_screenshot_path = ({ app_name, screenshot_i }) =>
-  `./screenshots/en/${app_name}/${screenshot_i}.png`;
+  `./screenshots/${locale_hl}/${app_name}/${screenshot_i}.png`;
 
 const img_exists = async ({ app_name, screenshot_i }) => {
   return new Promise((resolve) => {
