@@ -7,22 +7,8 @@ const current_locale = locale[locale_hl];
 const app_content_el = document.querySelector(".app_content");
 const screenshot_viewer = document.querySelector(".screenshot_viewer");
 
-const generate_screenshot_path = ({ app_name, screenshot_i }) =>
-  `./screenshots/${locale_hl}/${app_name}/${screenshot_i}.png`;
-
-const img_exists = async ({ app_name, screenshot_i }) => {
-  return new Promise((resolve) => {
-    const img = new Image();
-
-    img.onload = () => {
-      resolve(true);
-    };
-    img.onerror = () => {
-      resolve(false);
-    };
-
-    img.src = generate_screenshot_path({ app_name, screenshot_i });
-  });
+const img_exists = async ({ app, screenshot_i }) => {
+  return screenshot_i <= app.screenshot_count;
 };
 
 const open_img = (e) => {
@@ -78,11 +64,11 @@ for (const [app_name, app] of Object.entries(apps)) {
 
   let screenshot_i = 1;
 
-  while (screenshot_i <= 10 && (await img_exists({ app_name, screenshot_i }))) {
+  while (screenshot_i <= 10 && (await img_exists({ app, screenshot_i }))) {
     const screenshot_el = document.createElement("img");
     screenshot_el.className = "screenshot";
     screenshot_el.alt = `Screenshot ${screenshot_i}`;
-    screenshot_el.src = generate_screenshot_path({ app_name, screenshot_i });
+    screenshot_el.src = `./screenshots/${locale_hl}/${app_name}/${screenshot_i}.png`;
     screenshot_el.loading = "lazy";
     screenshot_el.draggable = false;
 
