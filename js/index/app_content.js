@@ -83,6 +83,7 @@ for (const [app_name, app] of Object.entries(apps)) {
     screenshot_el.className = "screenshot";
     screenshot_el.alt = `Screenshot ${screenshot_i}`;
     screenshot_el.src = generate_screenshot_path({ app_name, screenshot_i });
+    screenshot_el.loading = "lazy";
     screenshot_el.draggable = false;
 
     screenshot_el.addEventListener("click", open_img);
