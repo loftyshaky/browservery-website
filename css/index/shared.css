@@ -17,3 +17,7 @@
 .link:active {
   color: var(--uzf);
 }
+
+.none {
+  display: none;
+}

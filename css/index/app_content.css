@@ -11,7 +11,7 @@
 .app_content .app {
   position: relative;
   background: linear-gradient(127deg, rgb(12 12 12) 0%, #1c1c33 50%, #194536 100%);
-  max-width: 700px;
+  max-width: 986px;
   padding: var(--main_margin);
   border-radius: var(--border_radius_1);
   box-shadow: 0 0 8px hsl(0 0% 4% / 1);
@@ -78,6 +78,35 @@
   border-radius: var(--border_radius_1);
   background-color: var(--zsl);
   animation: color_fade_out 1s forwards;
+}
+
+.app_content .app .screenshots {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--gap);
+  row-gap: var(--gap);
+  margin-bottom: var(--gap_big);
+}
+
+.app_content .app .screenshots .screenshot {
+  width: 320px;
+  border: 1px solid white;
+  border-radius: 4px;
+  cursor: zoom-in;
+}
+
+.screenshot_viewer {
+  position: fixed;
+  max-height: calc(100% - var(--gap_huge));
+  max-width: calc(100% - var(--gap_huge));
+  margin: auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    rgb(255 255 255 / 50%) 0 0 22px,
+    rgb(255 255 255 / 80%) 0 0 14px;
+  cursor: zoom-out;
 }
 
 @keyframes color_fade_out {

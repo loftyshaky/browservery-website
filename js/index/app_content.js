@@ -4,8 +4,39 @@ import { apps } from "./apps.js";
 const current_locale = locale["en"];
 
 const app_content_el = document.querySelector(".app_content");
+const screenshot_viewer = document.querySelector(".screenshot_viewer");
 
-Object.entries(apps).forEach(([app_name, app]) => {
+const generate_screenshot_path = ({ app_name, screenshot_i }) =>
+  `./screenshots/en/${app_name}/${screenshot_i}.png`;
+
+const img_exists = async ({ app_name, screenshot_i }) => {
+  return new Promise((resolve) => {
+    const img = new Image();
+
+    img.onload = () => {
+      resolve(true);
+    };
+    img.onerror = () => {
+      resolve(false);
+    };
+
+    img.src = generate_screenshot_path({ app_name, screenshot_i });
+  });
+};
+
+const open_img = (e) => {
+  screenshot_viewer.src = e.currentTarget.src;
+
+  screenshot_viewer.classList.remove("none");
+};
+
+const close_img = (e) => {
+  if (!e.target.matches(".screenshot")) {
+    screenshot_viewer.classList.add("none");
+  }
+};
+
+for (const [app_name, app] of Object.entries(apps)) {
   const create_link = ({ link_name }) => {
     if (app[link_name] || (link_name === "latest_release" && app.github)) {
       const link_el = document.createElement("a");
@@ -41,6 +72,25 @@ Object.entries(apps).forEach(([app_name, app]) => {
   const links_el = document.createElement("div");
   links_el.className = `links_el`;
 
+  const screenshots_el = document.createElement("div");
+  screenshots_el.className = `screenshots`;
+
+  let screenshot_i = 1;
+
+  while (screenshot_i <= 10 && (await img_exists({ app_name, screenshot_i }))) {
+    const screenshot_el = document.createElement("img");
+    screenshot_el.className = "screenshot";
+    screenshot_el.alt = `Screenshot ${screenshot_i}`;
+    screenshot_el.src = generate_screenshot_path({ app_name, screenshot_i });
+    screenshot_el.draggable = false;
+
+    screenshot_el.addEventListener("click", open_img);
+
+    screenshots_el.appendChild(screenshot_el);
+
+    screenshot_i += 1;
+  }
+
   create_link({ link_name: "chrome_store" });
   create_link({ link_name: "edge_store" });
   create_link({ link_name: "firefox_store" });
@@ -50,6 +100,9 @@ Object.entries(apps).forEach(([app_name, app]) => {
   app_content_el.appendChild(app_el);
   app_el.appendChild(app_name_el);
   app_el.appendChild(links_el);
+  app_el.appendChild(screenshots_el);
   app_el.appendChild(app_short_description_el);
   app_el.appendChild(app_description_el);
-});
+}
+
+document.body.addEventListener("click", close_img);
