@@ -1,4 +1,5 @@
 const en = {
+  privacy_policy: "Privacy policy",
   github: "GitHub",
   latest_release: "Latest release",
   offline_releases: "Other browsers/offline releases",
@@ -46,8 +47,7 @@ const en = {
   pronunciation_audio_url_copier_for_anki_short_description:
     "Lets you quickly download pronunciation audio for Anki.",
   chrome_themes_name: "Chrome Themes",
-  chrome_themes_description:
-    "",
+  chrome_themes_description: "",
   chrome_themes_short_description:
     "All my Chrome themes — a collection of custom Chrome themes I've created. Browse, preview, and install any theme directly from the Chrome Web Store.",
 };

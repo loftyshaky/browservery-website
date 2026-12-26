@@ -1,4 +1,5 @@
 const ru = {
+  privacy_policy: "Политика конфиденциальности",
   github: "GitHub",
   latest_release: "Релиз на GitHub",
   offline_releases: "Другие браузеры/офлайн-релизы",
@@ -46,8 +47,7 @@ const ru = {
   pronunciation_audio_url_copier_for_anki_short_description:
     "Позволяет быстро скачивать аудио с произношением для Anki.",
   chrome_themes_name: "Темы для Chrome",
-  chrome_themes_description:
-    "",
+  chrome_themes_description: "",
   chrome_themes_short_description:
     "Все мои темы для Chrome — коллекция моих собственных тем для Chrome. Просматривайте, предпросматривайте и устанавливайте любую тему прямо из Интернет-магазина Chrome.",
 };

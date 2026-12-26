@@ -6,14 +6,32 @@ const current_locale = locale[locale_hl];
 
 const app_list_el = document.querySelector(".app_list");
 
+const create_link = ({ link_name, href, open_in_new_tab = false }) => {
+  const link_el = document.createElement("a");
+  link_el.className = "link";
+  link_el.href = href;
+  link_el.textContent = current_locale[link_name] ? current_locale[link_name] : link_name;
+  link_el.target = open_in_new_tab ? "_blank" : "";
+
+  footer_el.appendChild(link_el);
+};
+
 const apps_el = document.createElement("div");
 apps_el.className = "apps";
 
 const app_info_el = document.createElement("div");
 app_info_el.className = "app_info";
 
+const footer_el = document.createElement("div");
+footer_el.className = "footer";
+
+create_link({ link_name: "EN", href: "?hl=en" });
+create_link({ link_name: "RU", href: "?hl=ru" });
+create_link({ link_name: "privacy_policy", href: "/privacy_policy", open_in_new_tab: true });
+
 app_list_el.appendChild(apps_el);
 app_list_el.appendChild(app_info_el);
+app_list_el.appendChild(footer_el);
 
 const expand_short_description = (e) => {
   const cls_name = "app_info_item_is_visible";
